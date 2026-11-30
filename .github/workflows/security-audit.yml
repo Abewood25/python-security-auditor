@@ -1,5 +1,6 @@
 
-name: Python Security Auditor CI
+
+name: Cross-Platform Security Auditor CI
 
 on:
   push:
@@ -13,7 +14,16 @@ permissions:
 
 jobs:
   security-audit:
-    runs-on: ubuntu-latest
+    name: Security Tests - ${{ matrix.os }}
+
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
 
     steps:
       - name: Checkout repository
@@ -29,15 +39,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run automated tests
+      - name: Run automated security tests
         run: python -m pytest -v
 
-      - name: Run security auditor
+      - name: Run simulated security auditor
+        if: runner.os == 'Linux'
         run: python main.py
 
-      - name: Upload security report
+      - name: Upload simulated security report
+        if: runner.os == 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: security-audit-report
           path: security_report.json
           if-no-files-found: error
+          retention-days: 7

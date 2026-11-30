@@ -7,3 +7,15 @@ defender_security_report.json
 full_security_report.json
 windows_update_report.json
 full_security_report.md
+
+# Linux security reports
+linux_security_report.json
+linux_security_report.md
+
+# Environment and sensitive files
+.env
+.env.*
+*.log
+
+# Python compiled files
+*.pyc
